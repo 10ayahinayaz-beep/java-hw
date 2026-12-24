@@ -1,0 +1,265 @@
+{
+  "info": {
+    "name": "HW",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "articlesId",
+      "value": ""
+    },
+    {
+      "key": "videosId",
+      "value": ""
+    },
+    {
+      "key": "podcastsId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "POST /api/articles",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/articles",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Новости\",\n  \"author\": \"Аяз\",\n  \"text\": \"Первый выпуск\",\n  \"publicationDate\": \"2026-12-01\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"articlesId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/articles",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/articles",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/articles/{{articlesId}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/articles/{{articlesId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "PUT /api/articles/{{articlesId}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/articles/{{articlesId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Новости 2\",\n  \"author\": \"Аяз\",\n  \"text\": \"Первый выпуск\",\n  \"publicationDate\": \"2026-12-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/articles/{{articlesId}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/articles/{{articlesId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /api/videos",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/videos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Репортаж\",\n  \"url\": \"https://example.org/news.mp4\",\n  \"durationSeconds\": 120\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"videosId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/videos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/videos",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/videos/{{videosId}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/videos/{{videosId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "PUT /api/videos/{{videosId}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/videos/{{videosId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Репортаж 2\",\n  \"url\": \"https://example.org/news.mp4\",\n  \"durationSeconds\": 120\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/videos/{{videosId}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/videos/{{videosId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /api/podcasts",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/podcasts",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"В эфире\",\n  \"episodes\": [\n    {\n      \"number\": 1,\n      \"title\": \"Знакомство\",\n      \"audioUrl\": \"https://example.org/1.mp3\",\n      \"durationSeconds\": 90\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"podcastsId\", pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/podcasts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/podcasts",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/podcasts/{{podcastsId}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/podcasts/{{podcastsId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "PUT /api/podcasts/{{podcastsId}}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/podcasts/{{podcastsId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"В эфире 2\",\n  \"episodes\": [\n    {\n      \"number\": 1,\n      \"title\": \"Знакомство\",\n      \"audioUrl\": \"https://example.org/1.mp3\",\n      \"durationSeconds\": 90\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/podcasts/{{podcastsId}}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/podcasts/{{podcastsId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/popular",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/popular",
+        "header": []
+      }
+    },
+    {
+      "name": "DELETE /api/articles/{{articlesId}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/articles/{{articlesId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "DELETE /api/videos/{{videosId}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/videos/{{videosId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "DELETE /api/podcasts/{{podcastsId}}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/podcasts/{{podcastsId}}",
+        "header": []
+      }
+    }
+  ]
+}
